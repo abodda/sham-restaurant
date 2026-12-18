@@ -245,6 +245,9 @@
       $("#optionList").onchange = updateModalPrice;
       updateModalPrice();
       $("#itemModal").classList.add("open");
+      $("#itemModal").setAttribute("aria-hidden", "false");
+      $("#itemModal").style.visibility = "";
+      $("#itemModal").style.opacity = "";
       document.body.style.overflow = "hidden";
       $("#closeItemModal").focus();
     }
@@ -253,9 +256,14 @@
       $("#modalPrice").textContent = formatPlainPrice((selectedItem?.price || 0) + extraPrice);
     }
     function closeItemModal() {
-      $("#itemModal")?.classList.remove("open");
+      const modal = $("#itemModal");
+      if (modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        modal.style.visibility = "hidden";
+        modal.style.opacity = "0";
+      }
       document.body.style.overflow = "";
-      if (!$("#cartPanel")?.classList.contains("open") && !$("#confirmationModal")?.classList.contains("open")) document.body.style.overflow = "";
     }
     function makeLineKey(itemId, extras, notes) {
       return `${itemId}|${extras.map(extra => extra.id).sort().join(",")}|${notes.trim().toLocaleLowerCase("ar")}`;
@@ -273,6 +281,7 @@
       else appState.cart.push({ key, itemId:selectedItem.id, name:selectedItem.name, price:selectedItem.price, category:selectedItem.group, extras, notes, quantity:1 });
       saveState();
       closeItemModal();
+      requestAnimationFrame(() => closeItemModal());
       renderCart();
       showToast("اتضاف للسلة.. بالهنا والشفا!");
     }
