@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3ed">
-  <title>مطعم الشام — اطلبها على مزاجك</title>
+  <title>مطعم تجريبي — اطلبها على مزاجك</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -88,10 +88,12 @@
     .food-orbit::after { inset: -15px; border-style: dashed; transform: rotate(-15deg); }
     .hero-food {
       width: 178px; height: 178px; border-radius: 50%; display: grid; place-items: center;
-      font-size: 94px; background: radial-gradient(circle at 34% 27%, #ffcf79, #df7837 54%, #9d321e 100%);
+      overflow: hidden; background: radial-gradient(circle at 34% 27%, #ffcf79, #df7837 54%, #9d321e 100%);
       box-shadow: 0 20px 50px #110c0a70, inset 0 2px 6px #fff8;
       transform: rotate(-10deg);
     }
+    .hero-food img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .hero-food-fallback { font-size: 94px; }
     .floating-tag {
       position: absolute; background: #fffaf3; color: var(--ink); padding: 9px 13px; border-radius: 13px;
       font-size: 11px; font-weight: 900; box-shadow: var(--shadow);
@@ -127,13 +129,15 @@
       height: 154px; position: relative; display: grid; place-items: center; overflow: hidden;
       background: var(--food-bg, linear-gradient(135deg,#ead8c1,#f3e5d5));
     }
-    .food-visual::before, .food-visual::after { content: ""; position: absolute; border: 1px solid #ffffff69; border-radius: 50%; }
+    .food-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .menu-card:hover .food-photo { transform: scale(1.05); }
+    .food-visual::before, .food-visual::after { content: ""; position: absolute; z-index: 1; border: 1px solid #ffffff69; border-radius: 50%; pointer-events: none; }
     .food-visual::before { width: 170px; height: 170px; }
     .food-visual::after { width: 130px; height: 130px; }
     .food-emoji {
-      position: relative; z-index: 1; width: 106px; height: 106px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 56px; background: #fffaf1d9;
-      box-shadow: 0 10px 22px #563d261e; transform: rotate(-8deg);
+      position: absolute; z-index: 2; bottom: 10px; left: 10px; width: 37px; height: 37px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 20px; background: #fffaf1e8;
+      box-shadow: 0 5px 14px #33261a38;
     }
     .food-stamp { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 5px 9px; border-radius: 30px; background: #fffaf1e8; font-size: 10px; font-weight: 900; color: #574a3b; }
     .card-body { padding: 15px 16px 16px; display: flex; flex: 1; flex-direction: column; }
@@ -259,7 +263,7 @@
       .floating-tag.two { left: -24px; bottom: 22px; }
       .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .food-visual { height: 130px; }
-      .food-emoji { width: 90px; height: 90px; font-size: 47px; }
+      .food-emoji { width: 34px; height: 34px; font-size: 18px; }
       .section-heading { margin-top: 32px; }
       .orders-list { grid-template-columns: 1fr; }
     }
@@ -282,7 +286,7 @@
       .section-heading h2 { font-size: 20px; }
       .menu-grid { gap: 10px; }
       .food-visual { height: 112px; }
-      .food-emoji { width: 78px; height: 78px; font-size: 40px; }
+      .food-emoji { width: 31px; height: 31px; font-size: 17px; }
       .food-visual::before { width: 130px; height: 130px; }
       .food-visual::after { width: 102px; height: 102px; }
       .card-body { padding: 12px 11px; }
@@ -300,20 +304,20 @@
 </head>
 <body>
   <header class="wrap topbar">
-    <a class="brand" href="#" aria-label="العودة إلى القائمة">
+    <a class="brand" href="#" aria-label="ارجع للقائمة">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5 12 4l8 12.5H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 16.5 12 9l4.5 7.5M9 19h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </span>
-      <span><span class="brand-name" data-restaurant>مطعم الشام</span><span class="brand-sub">طعم شامي.. بلمسة إسكندراني</span></span>
+      <span><span class="brand-name" data-restaurant>مطعم تجريبي</span><span class="brand-sub">أكل على مزاجك.. وبطعم يفرّحك</span></span>
     </a>
     <div class="top-actions">
       <button class="cashier-toggle" id="cashierToggle" type="button" aria-label="شاشة استلام الطلبات">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H4zM8 21h8M12 17v4M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>شاشة الكاشير</span>
       </button>
-      <button class="cart-button" id="openCart" type="button" aria-label="فتح سلة الطلب">
+      <button class="cart-button" id="openCart" type="button" aria-label="افتح السلة">
         <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1" fill="currentColor"/><circle cx="18" cy="20" r="1" fill="currentColor"/></svg>
-        <span>سلة الطلب</span><span class="cart-count" id="cartCount">0</span>
+        <span>السلة</span><span class="cart-count" id="cartCount">0</span>
       </button>
     </div>
   </header>
@@ -322,25 +326,25 @@
     <section class="wrap" id="store-page">
       <div class="hero">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> أكل يتعمل بحب.. ويوصلك سخن</div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> أكلنا طازة.. ونوصّلهولك سخن</div>
           <h1>على مزاجك،<br><span>ومتظبطالك.</span></h1>
-          <p>كريبات محمّرة، كبدة وسجق إسكندراني، وشاورما سوري على أصولها. اختار طلبك وسيب الباقي علينا.</p>
+          <p>نفسك في كريب مقرمش، ولا كبدة وسجق إسكندراني؟ ويمكن شاورما سوري كمان.. اختار اللي بتحبه وإحنا نجهزهولك.</p>
           <div class="hero-meta">
-            <span class="status"><span class="status-dot"></span><span id="openStatus">مفتوح للطلبات الآن</span></span>
-            <span class="delivery-pill">🛵 توصيل سريع · ٢٠ ج.م</span>
+            <span class="status"><span class="status-dot"></span><span id="openStatus">مفتوحين للطلبات دلوقتي</span></span>
+            <span class="delivery-pill">🛵 التوصيل بـ ٢٠ ج.م</span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="food-orbit">
-            <div class="hero-food">🌯</div>
-            <span class="floating-tag one">طازة على الطلب</span>
-            <span class="floating-tag two">خلطة الشام السرية</span>
+            <div class="hero-food"><span class="hero-food-fallback" aria-hidden="true">🌯</span><img class="hero-photo" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="شاورما سخنة ملفوفة بعيش سوري"></div>
+            <span class="floating-tag one">طازة مخصوص ليك</span>
+            <span class="floating-tag two">تتبيلة على مزاجنا</span>
           </div>
         </div>
       </div>
 
       <div class="section-heading">
-        <div><h2>اختار اللي نفسك فيه</h2><p>كل حاجة بتتعمل طازة مخصوص ليك</p></div>
+        <div><h2>اختار اللي نفسك فيه</h2><p>كل حاجة بنعملها طازة مخصوص عشانك</p></div>
       </div>
       <div class="menu-tools">
         <nav class="tabs" aria-label="تصنيفات قائمة الطعام" id="categoryTabs">
@@ -348,20 +352,21 @@
           <button class="tab" data-category="crepes" type="button">كريبات</button>
           <button class="tab" data-category="shawarma" type="button">شاورما وسوري</button>
           <button class="tab" data-category="kebda" type="button">كبدة وسجق</button>
-          <button class="tab" data-category="extras" type="button">إضافات ومشروبات</button>
+          <button class="tab" data-category="extras" type="button">إضافات وصوصات</button>
+          <button class="tab" data-category="drinks" type="button">مشروبات</button>
         </nav>
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="searchInput" type="search" placeholder="بتدور على إيه؟" aria-label="ابحث في المنيو">
+          <input id="searchInput" type="search" placeholder="نفسك في إيه النهارده؟" aria-label="دور في المنيو">
         </label>
       </div>
       <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
-      <footer class="footer"><span>© <span data-restaurant>مطعم الشام</span> — أكل على أصوله</span><span>الدفع كاش عند الاستلام · التوصيل متاح</span></footer>
+      <footer class="footer"><span>© <span data-restaurant>مطعم تجريبي</span> — أكلك علينا</span><span>الدفع كاش لما الطلب يوصلك · بنوصّل لحد عندك</span></footer>
     </section>
 
     <section class="wrap cashier-page" id="cashierPage">
       <div class="cashier-intro">
-        <div><h1>طلباتك.. مرتبة وواضحة</h1><p>كل التفاصيل في مكان واحد، من غير رسايل ناقصة أو لخبطة.</p></div>
+        <div><h1>طلباتك كلها قدامك</h1><p>كل التفاصيل مترتبة، من غير رسايل ناقصة ولا دوشة.</p></div>
         <span class="live-badge">● شاشة استلام الطلبات</span>
       </div>
       <div class="orders-list" id="ordersList"></div>
@@ -371,7 +376,7 @@
   <div class="overlay" id="cartOverlay"></div>
   <aside class="panel" id="cartPanel" aria-label="سلة الطلب" aria-modal="true" role="dialog">
     <div class="panel-head">
-      <div><h2>طلبك من <span data-restaurant>مطعم الشام</span></h2><p>راجع اختياراتك قبل التأكيد</p></div>
+      <div><h2>طلبك من <span data-restaurant>مطعم تجريبي</span></h2><p>بص على طلبك قبل ما تأكده</p></div>
       <button class="icon-button" id="closeCart" aria-label="إغلاق السلة" type="button">
         <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -380,15 +385,15 @@
       <div id="cartItems"></div>
       <div id="cartTotals"></div>
       <form class="checkout" id="checkoutForm">
-        <h3>بيانات التوصيل</h3>
+        <h3>هنوصّلهولك فين؟</h3>
         <div class="form-grid">
-          <div class="field"><label for="customerName">الاسم</label><input id="customerName" name="name" autocomplete="name" required placeholder="اسم حضرتك"></div>
-          <div class="field"><label for="customerPhone">رقم الموبايل</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9٠-٩+() -]{8,}" placeholder="01xxxxxxxxx"></div>
-          <div class="field full"><label for="customerAddress">العنوان / المنطقة بالتفصيل</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="المنطقة، الشارع، رقم العمارة، الدور والشقة"></textarea></div>
+          <div class="field"><label for="customerName">اسمك</label><input id="customerName" name="name" autocomplete="name" required placeholder="نكتب الطلب باسم مين؟"></div>
+          <div class="field"><label for="customerPhone">رقم موبايلك</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9٠-٩+() -]{8,}" placeholder="01xxxxxxxxx"></div>
+          <div class="field full"><label for="customerAddress">عنوانك بالتفصيل</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="المنطقة والشارع ورقم العمارة والدور والشقة"></textarea></div>
         </div>
-        <div class="payment-note">💵 طريقة الدفع: كاش عند الاستلام</div>
-        <button class="primary-btn" id="submitOrder" type="submit" disabled>تأكيد الطلب (تجريبي)</button>
-        <p class="demo-note">عرض تجريبي — لن يتم إرسال بياناتك إلى أي مكان</p>
+        <div class="payment-note">💵 هتدفع كاش لما الطلب يوصلك</div>
+        <button class="primary-btn" id="submitOrder" type="submit" disabled>أكد الطلب (تجريبي)</button>
+        <p class="demo-note">ده عرض تجريبي — بياناتك مش هتتبعت لأي مكان</p>
       </form>
     </div>
   </aside>
@@ -402,10 +407,10 @@
         </button>
       </div>
       <div class="modal-body">
-        <p class="option-heading">ظبطه على مزاجك <span style="color:var(--muted);font-weight:500">(اختياري)</span></p>
+        <p class="option-heading">تحب نزودلك حاجة؟ <span style="color:var(--muted);font-weight:500">(براحتك)</span></p>
         <div class="option-list" id="optionList"></div>
-        <div class="field"><label for="itemNotes">ملاحظات خاصة بالطلب</label><textarea id="itemNotes" maxlength="180" placeholder="مثال: البطاطس بره الكريب، زود تومية"></textarea></div>
-        <div class="modal-actions"><span class="modal-price" id="modalPrice"></span><button class="primary-btn" id="addConfiguredItem" type="button">أضف للسلة</button></div>
+        <div class="field"><label for="itemNotes">تحب تقولنا حاجة؟</label><textarea id="itemNotes" maxlength="180" placeholder="مثال: البطاطس بره الكريب، زوّد تومية"></textarea></div>
+        <div class="modal-actions"><span class="modal-price" id="modalPrice"></span><button class="primary-btn" id="addConfiguredItem" type="button">حطه في السلة</button></div>
       </div>
     </section>
   </div>
@@ -419,33 +424,48 @@
 
   <script>
     // Change this once to rebrand the demo.
-    const RESTAURANT_NAME = "مطعم الشام";
+    const RESTAURANT_NAME = "مطعم تجريبي";
     const DELIVERY_FEE = 20;
+    const FOOD_IMAGES = {
+      crepe:"https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=960&q=82",
+      shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=960&q=82",
+      chicken:"https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=960&q=82",
+      meat:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=960&q=82",
+      grill:"https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=960&q=82",
+      pie:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=960&q=82",
+      cheese:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=960&q=82",
+      fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=960&q=82",
+      sauce:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=960&q=82",
+      pepper:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=960&q=82",
+      pickles:"https://images.unsplash.com/photo-1534067783941-51c9c23ecfd1?auto=format&fit=crop&w=960&q=82",
+      soda:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&fit=crop&w=960&q=82",
+      water:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=960&q=82"
+    };
     const MENU = [
-      { id:"crepe-paneh", name:"كريب فراخ بانيه", category:"crepes", group:"الكريبات", description:"فراخ بانيه مقرمشة، جبنة سايحة، وخس طازة.", price:95, emoji:"🌯", stamp:"الأكثر طلبًا", bg:"linear-gradient(135deg,#f1c789,#bd683a)" },
-      { id:"crepe-shawarma", name:"كريب شاورما سوري", category:"crepes", group:"الكريبات", description:"شاورما فراخ متبّلة، تومية بيتي، ومخلل خيار.", price:105, emoji:"🌯", stamp:"خلطة الشام", bg:"linear-gradient(135deg,#e9bd7a,#a94c32)" },
-      { id:"crepe-zinger", name:"كريب زنجر", category:"crepes", group:"الكريبات", description:"قطع زنجر حارة ومقرمشة مع صوص رانش.", price:100, emoji:"🌮", stamp:"حار ومقرمش", bg:"linear-gradient(135deg,#f4c274,#ce5738)" },
-      { id:"crepe-sogok", name:"كريب سجق / كبدة", category:"crepes", group:"الكريبات", description:"اختار سجق شرقي أو كبدة إسكندراني مع الفلفل.", price:90, emoji:"🌯", stamp:"طعم إسكندراني", bg:"linear-gradient(135deg,#dfa477,#9e4632)" },
-      { id:"crepe-cheese", name:"كريب ميكس جبن", category:"crepes", group:"الكريبات", description:"موزاريلا، شيدر، ورومي.. جبنة في كل حتة.", price:85, emoji:"🧀", stamp:"جبنة زيادة", bg:"linear-gradient(135deg,#f7d780,#dc9a3e)" },
-      { id:"crepe-crunchy", name:"كريب سوبر كرانشي", category:"crepes", group:"الكريبات", description:"فراخ كرانشي، بطاطس، وصوص شيدر غني.", price:110, emoji:"🌯", stamp:"قرمشة زيادة", bg:"linear-gradient(135deg,#eec17c,#bb4b2d)" },
-      { id:"shawarma-chicken", name:"ساندوتش شاورما فراخ سوري", category:"shawarma", group:"الشاورما والسوري", description:"فراخ على السيخ، تومية ومخلل في عيش سوري.", price:75, emoji:"🥙", stamp:"عيش سوري", bg:"linear-gradient(135deg,#edd2a4,#a84f38)" },
-      { id:"shawarma-meat", name:"ساندوتش شاورما لحمة", category:"shawarma", group:"الشاورما والسوري", description:"لحمة شاورما طرية مع طحينة وبقدونس.", price:95, emoji:"🥙", stamp:"لحمة بلدي", bg:"linear-gradient(135deg,#e7bd90,#8d4636)" },
-      { id:"shawarma-arabi", name:"وجبة عربي شاورما", category:"shawarma", group:"الشاورما والسوري", description:"شاورما فراخ، بطاطس، مخلل، وتومية على جنب.", price:145, emoji:"🍽️", stamp:"وجبة كاملة", bg:"linear-gradient(135deg,#e9c483,#bb5638)" },
-      { id:"shawarma-pie", name:"فطيرة شاورما", category:"shawarma", group:"الشاورما والسوري", description:"فطيرة فرن محشية شاورما وموزاريلا سايحة.", price:115, emoji:"🥙", stamp:"من الفرن", bg:"linear-gradient(135deg,#f2d594,#c57b43)" },
-      { id:"syrian-fries", name:"بطاطس سوري", category:"shawarma", group:"الشاورما والسوري", description:"بطاطس محمرة، كاتشب، مايونيز، وصوص سوري.", price:50, emoji:"🍟", stamp:"مقرمشة", bg:"linear-gradient(135deg,#f6d47f,#d4893d)" },
-      { id:"kebda-sandwich", name:"ساندوتش كبدة إسكندراني", category:"kebda", group:"الكبدة والسجق", description:"كبدة بتتبيلة إسكندراني أصلية وفلفل حار.", price:65, emoji:"🥪", stamp:"إسكندراني أصلي", bg:"linear-gradient(135deg,#e3a978,#983d2d)" },
-      { id:"sogok-sandwich", name:"ساندوتش سجق شرقي", category:"kebda", group:"الكبدة والسجق", description:"سجق بلدي متحمّر مع فلفل وبصل.", price:70, emoji:"🌭", stamp:"سجق بلدي", bg:"linear-gradient(135deg,#e9ac78,#9b442f)" },
-      { id:"kebda-plate", name:"طبق كبدة بالمخلل", category:"kebda", group:"الكبدة والسجق", description:"طبق كبدة سخن مع عيش بلدي ومخلل بيتي.", price:110, emoji:"🍲", stamp:"طبق على الأصول", bg:"linear-gradient(135deg,#e3b688,#a34a34)" },
-      { id:"hawawshi", name:"حواوشي إسكندراني", category:"kebda", group:"الكبدة والسجق", description:"عيش متبّل ومحشو لحمة مفرومة بتتبيلة مميزة.", price:85, emoji:"🥙", stamp:"من الفرن", bg:"linear-gradient(135deg,#e6bc88,#a74a32)" },
-      { id:"garlic", name:"تومية", category:"extras", group:"الإضافات والصوصات", description:"تومية كريمي بيتي، تتقدم في علبة صغيرة.", price:10, emoji:"🧄", stamp:"صوص بيتي", bg:"linear-gradient(135deg,#f1e6c6,#d4b880)" },
-      { id:"cheddar", name:"صوص شيدر", category:"extras", group:"الإضافات والصوصات", description:"شيدر غني ودافي.. يليق على كل حاجة.", price:15, emoji:"🧀", stamp:"إضافة", bg:"linear-gradient(135deg,#f7d578,#d49128)" },
-      { id:"mozzarella", name:"موزاريلا زيادة", category:"extras", group:"الإضافات والصوصات", description:"موزاريلا سايحة لعشاق الجبنة.", price:20, emoji:"🧀", stamp:"إضافة", bg:"linear-gradient(135deg,#f4e3b4,#e2bf72)" },
-      { id:"jalapeno", name:"هالبينو", category:"extras", group:"الإضافات والصوصات", description:"هالبينو حار يزوّد الطعم حرارة.", price:12, emoji:"🌶️", stamp:"حار", bg:"linear-gradient(135deg,#b8c982,#66884a)" },
-      { id:"fries-side", name:"بطاطس", category:"extras", group:"الإضافات والصوصات", description:"بطاطس مقلية دهبي ومقرمشة.", price:35, emoji:"🍟", stamp:"إضافة", bg:"linear-gradient(135deg,#f6d47f,#d4893d)" },
-      { id:"pickles", name:"مخلل", category:"extras", group:"الإضافات والصوصات", description:"مخلل خيار ولفت بيتي.", price:8, emoji:"🥒", stamp:"إضافة", bg:"linear-gradient(135deg,#c1d69a,#718d50)" },
-      { id:"cola", name:"بيبسي / كولا", category:"extras", group:"المشروبات", description:"مشروب غازي ساقع — اكتب اختيارك بالملاحظات.", price:20, emoji:"🥤", stamp:"ساقع", bg:"linear-gradient(135deg,#daa18a,#85372e)" },
-      { id:"seven", name:"سفن", category:"extras", group:"المشروبات", description:"سفن أب ساقع ومنعش.", price:20, emoji:"🥤", stamp:"ساقع", bg:"linear-gradient(135deg,#d9e3a0,#7d9a53)" },
-      { id:"water", name:"مية", category:"extras", group:"المشروبات", description:"زجاجة مياه معدنية.", price:10, emoji:"💧", stamp:"بارد", bg:"linear-gradient(135deg,#c5e0e5,#6ea9b7)" }
+      { id:"crepe-paneh", name:"كريب فراخ بانيه", category:"crepes", group:"الكريبات", description:"فراخ بانيه مقرمشة، جبنة سايحة وخس فريش.", price:95, emoji:"🌯", image:FOOD_IMAGES.crepe, stamp:"الأكثر طلبًا", bg:"linear-gradient(135deg,#f1c789,#bd683a)" },
+      { id:"crepe-shawarma", name:"كريب شاورما سوري", category:"crepes", group:"الكريبات", description:"شاورما فراخ متبّلة على أصولها، تومية بيتي ومخلل.", price:105, emoji:"🌯", image:FOOD_IMAGES.shawarma, stamp:"خلطة البيت", bg:"linear-gradient(135deg,#e9bd7a,#a94c32)" },
+      { id:"crepe-zinger", name:"كريب زنجر", category:"crepes", group:"الكريبات", description:"زنجر حراق ومقرمش، ومعاه صوص رانش.", price:100, emoji:"🌮", image:FOOD_IMAGES.chicken, stamp:"حار ومقرمش", bg:"linear-gradient(135deg,#f4c274,#ce5738)" },
+      { id:"crepe-sogok", name:"كريب سجق / كبدة", category:"crepes", group:"الكريبات", description:"سجق شرقي أو كبدة إسكندراني سخنة مع الفلفل.", price:90, emoji:"🌯", image:FOOD_IMAGES.grill, stamp:"طعم إسكندراني", bg:"linear-gradient(135deg,#dfa477,#9e4632)" },
+      { id:"crepe-cheese", name:"كريب ميكس جبن", category:"crepes", group:"الكريبات", description:"موزاريلا وشيدر ورومي.. جبنة سايحة من الآخر.", price:85, emoji:"🧀", image:FOOD_IMAGES.cheese, stamp:"جبنة زيادة", bg:"linear-gradient(135deg,#f7d780,#dc9a3e)" },
+      { id:"crepe-crunchy", name:"كريب سوبر كرانشي", category:"crepes", group:"الكريبات", description:"فراخ كرانشي وبطاطس وصوص شيدر يخليك تكمل للآخر.", price:110, emoji:"🌯", image:FOOD_IMAGES.chicken, stamp:"قرمشة زيادة", bg:"linear-gradient(135deg,#eec17c,#bb4b2d)" },
+      { id:"shawarma-chicken", name:"ساندوتش شاورما فراخ سوري", category:"shawarma", group:"الشاورما والسوري", description:"شاورما فراخ سخنة في عيش سوري، مع تومية ومخلل.", price:75, emoji:"🥙", image:FOOD_IMAGES.shawarma, stamp:"عيش سوري", bg:"linear-gradient(135deg,#edd2a4,#a84f38)" },
+      { id:"shawarma-meat", name:"ساندوتش شاورما لحمة", category:"shawarma", group:"الشاورما والسوري", description:"شرائح لحمة شاورما طرية مع طحينة وبقدونس.", price:95, emoji:"🥙", image:FOOD_IMAGES.meat, stamp:"لحمة بلدي", bg:"linear-gradient(135deg,#e7bd90,#8d4636)" },
+      { id:"shawarma-arabi", name:"وجبة عربي شاورما", category:"shawarma", group:"الشاورما والسوري", description:"وجبة شاورما فراخ ومعاها بطاطس ومخلل وتومية على جنب.", price:145, emoji:"🍽️", image:FOOD_IMAGES.meat, stamp:"وجبة كاملة", bg:"linear-gradient(135deg,#e9c483,#bb5638)" },
+      { id:"shawarma-pie", name:"فطيرة شاورما", category:"shawarma", group:"الشاورما والسوري", description:"فطيرة طالعة من الفرن، محشية شاورما وموزاريلا.", price:115, emoji:"🥙", image:FOOD_IMAGES.pie, stamp:"طالعة من الفرن", bg:"linear-gradient(135deg,#f2d594,#c57b43)" },
+      { id:"syrian-fries", name:"بطاطس سوري", category:"shawarma", group:"الشاورما والسوري", description:"بطاطس محمرة ومقرمشة، عليها كاتشب ومايونيز وصوص سوري.", price:50, emoji:"🍟", image:FOOD_IMAGES.fries, stamp:"مقرمشة", bg:"linear-gradient(135deg,#f6d47f,#d4893d)" },
+      { id:"kebda-sandwich", name:"ساندوتش كبدة إسكندراني", category:"kebda", group:"الكبدة والسجق", description:"كبدة إسكندراني بتتبيلتها المظبوطة وفلفل على كيفك.", price:65, emoji:"🥪", image:FOOD_IMAGES.meat, stamp:"إسكندراني أصلي", bg:"linear-gradient(135deg,#e3a978,#983d2d)" },
+      { id:"sogok-sandwich", name:"ساندوتش سجق شرقي", category:"kebda", group:"الكبدة والسجق", description:"سجق بلدي متحمّر حلو مع فلفل وبصل.", price:70, emoji:"🌭", image:FOOD_IMAGES.grill, stamp:"سجق بلدي", bg:"linear-gradient(135deg,#e9ac78,#9b442f)" },
+      { id:"kebda-plate", name:"طبق كبدة بالمخلل", category:"kebda", group:"الكبدة والسجق", description:"طبق كبدة سخن، ومعاه عيش بلدي ومخلل بيتي.", price:110, emoji:"🍲", image:FOOD_IMAGES.meat, stamp:"طبق على الأصول", bg:"linear-gradient(135deg,#e3b688,#a34a34)" },
+      { id:"hawawshi", name:"حواوشي إسكندراني", category:"kebda", group:"الكبدة والسجق", description:"عيش متبّل ومحشي لحمة مفرومة.. طالع من الفرن سخن.", price:85, emoji:"🥙", image:FOOD_IMAGES.pie, stamp:"طالعة من الفرن", bg:"linear-gradient(135deg,#e6bc88,#a74a32)" },
+      { id:"garlic", name:"تومية", category:"extras", group:"الإضافات والصوصات", description:"تومية بيتي كريمي، خديها جنب الساندوتش.", price:10, emoji:"🧄", image:FOOD_IMAGES.sauce, stamp:"صوص بيتي", bg:"linear-gradient(135deg,#f1e6c6,#d4b880)" },
+      { id:"cheddar", name:"صوص شيدر", category:"extras", group:"الإضافات والصوصات", description:"شيدر دافي وغني.. يظبطلك أي طلب.", price:15, emoji:"🧀", image:FOOD_IMAGES.cheese, stamp:"إضافة", bg:"linear-gradient(135deg,#f7d578,#d49128)" },
+      { id:"mozzarella", name:"موزاريلا زيادة", category:"extras", group:"الإضافات والصوصات", description:"عايز جبنة أكتر؟ نزودلك موزاريلا سايحة.", price:20, emoji:"🧀", image:FOOD_IMAGES.cheese, stamp:"إضافة", bg:"linear-gradient(135deg,#f4e3b4,#e2bf72)" },
+      { id:"jalapeno", name:"هالبينو", category:"extras", group:"الإضافات والصوصات", description:"هالبينو حراق للّي بيحبها سخنة.", price:12, emoji:"🌶️", image:FOOD_IMAGES.pepper, stamp:"حار", bg:"linear-gradient(135deg,#b8c982,#66884a)" },
+      { id:"fries-side", name:"بطاطس", category:"extras", group:"الإضافات والصوصات", description:"بطاطس دهبي ومقرمشة، على طول من القلاية.", price:35, emoji:"🍟", image:FOOD_IMAGES.fries, stamp:"إضافة", bg:"linear-gradient(135deg,#f6d47f,#d4893d)" },
+      { id:"pickles", name:"مخلل", category:"extras", group:"الإضافات والصوصات", description:"مخلل خيار ولفت بيتي يفتح النفس.", price:8, emoji:"🥒", image:FOOD_IMAGES.pickles, stamp:"إضافة", bg:"linear-gradient(135deg,#c1d69a,#718d50)" },
+      { id:"cola", name:"بيبسي / كولا", category:"drinks", group:"المشروبات", description:"مشروب غازي ساقع.. اكتب بيبسي ولا كولا في الملاحظات.", price:20, emoji:"🥤", image:FOOD_IMAGES.soda, stamp:"ساقع", bg:"linear-gradient(135deg,#daa18a,#85372e)" },
+      { id:"seven", name:"سفن", category:"drinks", group:"المشروبات", description:"سفن ساقع ومنعش.", price:20, emoji:"🥤", image:FOOD_IMAGES.soda, stamp:"ساقع", bg:"linear-gradient(135deg,#d9e3a0,#7d9a53)" },
+      { id:"water", name:"مية", category:"drinks", group:"المشروبات", description:"زجاجة مية معدنية ساقعة.", price:10, emoji:"💧", image:FOOD_IMAGES.water, stamp:"ساقعة", bg:"linear-gradient(135deg,#c5e0e5,#6ea9b7)" }
     ];
     const EXTRAS = [
       { id:"mozzarella", label:"جبنة موزاريلا زيادة", price:20 },
@@ -454,7 +474,7 @@
       { id:"spicy", label:"حار / سبايسي", price:0 },
       { id:"no-pickle", label:"بدون مخلل", price:0 }
     ];
-    const CATEGORY_LABELS = { all:"الكل", crepes:"الكريبات", shawarma:"الشاورما والسوري", kebda:"الكبدة والسجق", extras:"الإضافات والمشروبات" };
+    const CATEGORY_LABELS = { all:"الكل", crepes:"الكريبات", shawarma:"الشاورما والسوري", kebda:"الكبدة والسجق", extras:"الإضافات والصوصات", drinks:"المشروبات" };
     const STORAGE_KEY = "sham-demo-v1";
     const $ = (selector, root=document) => root.querySelector(selector);
     const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
@@ -487,16 +507,81 @@
     function safeText(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
     }
+    function normalizeSearchText(value) {
+      return String(value ?? "")
+        .toLocaleLowerCase("ar")
+        .normalize("NFD")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+    function editDistance(left, right) {
+      if (Math.abs(left.length - right.length) > 2) return 3;
+      const previous = Array.from({ length:right.length + 1 }, (_, index) => index);
+      for (let row = 1; row <= left.length; row += 1) {
+        let diagonal = previous[0];
+        previous[0] = row;
+        for (let column = 1; column <= right.length; column += 1) {
+          const above = previous[column];
+          previous[column] = Math.min(
+            previous[column] + 1,
+            previous[column - 1] + 1,
+            diagonal + (left[row - 1] === right[column - 1] ? 0 : 1)
+          );
+          diagonal = above;
+        }
+      }
+      return previous[right.length];
+    }
+    function matchSearchToken(queryToken, itemWords) {
+      let best = 0;
+      for (const word of itemWords) {
+        if (word === queryToken) return 5;
+        const shorterLength = Math.min(word.length, queryToken.length);
+        if (shorterLength >= 3 && (word.startsWith(queryToken) || queryToken.startsWith(word))) {
+          best = Math.max(best, 3.5);
+          continue;
+        }
+        if (shorterLength >= 4) {
+          const distance = editDistance(word, queryToken);
+          const allowance = Math.min(word.length, queryToken.length) >= 8 ? 2 : 1;
+          if (distance <= allowance) best = Math.max(best, 2.5 - distance * 0.4);
+        }
+      }
+      return best;
+    }
+    function scoreMenuItem(item, queryTokens, queryText) {
+      const normalizedItem = normalizeSearchText(`${item.name} ${item.description} ${item.group}`);
+      const itemWords = new Set(normalizedItem.split(" "));
+      const tokenScores = queryTokens.map(token => matchSearchToken(token, itemWords));
+      const matchedTokens = tokenScores.filter(score => score > 0).length;
+      if (!matchedTokens) return { score:0, matchedTokens:0 };
+      const phraseBonus = queryText.length > 2 && normalizedItem.includes(queryText) ? 4 : 0;
+      const allWordsBonus = matchedTokens === queryTokens.length ? 4 : 0;
+      return {
+        score:tokenScores.reduce((total, score) => total + score, 0) + phraseBonus + allWordsBonus,
+        matchedTokens
+      };
+    }
     function renderMenu() {
-      const query = $("#searchInput").value.trim().toLocaleLowerCase("ar");
-      const filtered = MENU.filter(item => {
-        const matchesCategory = activeCategory === "all" || item.category === activeCategory;
-        const matchesQuery = !query || `${item.name} ${item.description} ${item.group}`.toLocaleLowerCase("ar").includes(query);
-        return matchesCategory && matchesQuery;
-      });
+      const queryText = normalizeSearchText($("#searchInput").value);
+      const queryTokens = queryText.split(" ").filter(token => token.length > 1);
+      const candidates = MENU
+        .map((item, index) => ({ item, index, ...queryTokens.length ? scoreMenuItem(item, queryTokens, queryText) : { score:0, matchedTokens:0 } }))
+        .filter(({ item }) => activeCategory === "all" || item.category === activeCategory);
+      const hasFullMatch = queryTokens.length > 1 && candidates.some(result => result.matchedTokens === queryTokens.length);
+      const filtered = candidates
+        .filter(({ score, matchedTokens }) => !queryTokens.length || (hasFullMatch ? matchedTokens === queryTokens.length : score > 0))
+        .sort((left, right) => right.score - left.score || left.index - right.index)
+        .map(({ item }) => item);
       $("#menuGrid").innerHTML = filtered.length ? filtered.map(item => `
         <article class="menu-card">
           <div class="food-visual" style="--food-bg:${item.bg}">
+            <img class="food-photo" src="${item.image}" alt="${safeText(item.name)}" loading="lazy" decoding="async">
             <span class="food-stamp">${safeText(item.stamp)}</span>
             <span class="food-emoji" aria-hidden="true">${item.emoji}</span>
           </div>
@@ -504,11 +589,13 @@
             <h3>${safeText(item.name)}</h3><p>${safeText(item.description)}</p>
             <div class="card-bottom"><span class="price">${formatPrice(item.price)}</span>
               <button class="add-btn" data-add="${item.id}" type="button">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>أضف للطلب
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>زودها للسلة
               </button>
             </div>
           </div>
         </article>`).join("") : `<div class="empty-state"><b>مفيش نتائج مطابقة</b>جرّب كلمة تانية أو اختار تصنيف مختلف.</div>`;
+      $$(".food-photo", $("#menuGrid")).forEach(image => image.addEventListener("error", () => image.remove(), { once:true }));
+      $$(".hero-photo").forEach(image => image.addEventListener("error", () => image.remove(), { once:true }));
       $$("[data-add]", $("#menuGrid")).forEach(button => button.addEventListener("click", () => openItemModal(button.dataset.add)));
     }
     function setCategory(category) {
