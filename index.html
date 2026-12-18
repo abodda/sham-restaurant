@@ -41,8 +41,10 @@
       color: white; background: var(--red); box-shadow: 0 7px 16px #bd3b2633;
     }
     .brand-mark svg { width: 24px; height: 24px; }
-    .brand-name { font-size: 19px; font-weight: 900; line-height: 1.15; }
-    .brand-sub { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .brand > span:last-child { display: block; min-width: 0; }
+    .brand-name { display: block; font-size: 19px; font-weight: 900; line-height: 1.25; }
+    .brand-sub { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; margin-top: 3px; }
+    .brand:focus-visible { outline: 3px solid #e98a3c; outline-offset: 4px; border-radius: 15px; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
     .cashier-toggle, .cart-button {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -57,17 +59,18 @@
       min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 20px;
       background: var(--orange); color: #28170c; font-size: 11px; font-weight: 900; padding: 0 5px;
     }
+    .cart-count.bump { animation: cart-pop .36s ease-out; }
     .hero {
       position: relative; overflow: hidden; min-height: 320px; border-radius: 30px;
       background: #28221e; color: #fff; display: grid; grid-template-columns: 1.15fr .85fr;
       align-items: center; padding: clamp(28px, 5vw, 58px); isolation: isolate;
     }
     .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; }
-    .hero::before { width: 420px; height: 420px; background: #bd3b26; opacity: .8; left: -100px; top: -155px; }
+    .hero::before { width: 420px; height: 420px; background: #bd3b26; opacity: .8; left: -100px; top: -155px; animation: hero-glow 7s ease-in-out infinite alternate; }
     .hero::after { width: 310px; height: 310px; background: #e98a3c; opacity: .45; left: 80px; bottom: -240px; }
-    .hero-copy { max-width: 590px; }
+    .hero-copy { max-width: 590px; animation: fade-up .7s both; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #ffd1ac; font-size: 12px; font-weight: 800; }
-    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffb267; box-shadow: 0 0 0 5px #ffb26726; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffb267; box-shadow: 0 0 0 5px #ffb26726; animation: dot-pulse 2s ease-in-out infinite; }
     .hero h1 { font-size: clamp(35px, 5vw, 57px); line-height: 1.18; letter-spacing: -.8px; margin: 14px 0 8px; font-weight: 900; }
     .hero h1 span { color: #ffae67; }
     .hero-copy > p { color: #e1d6ce; margin: 0; font-size: 15px; line-height: 1.9; max-width: 500px; }
@@ -81,19 +84,21 @@
     .delivery-pill { color: #f5dfce; }
     .hero-art { display: grid; place-items: center; min-height: 215px; }
     .food-orbit {
-      width: min(260px, 100%); aspect-ratio: 1; position: relative; display: grid; place-items: center;
-      border: 1px solid #ffffff24; border-radius: 50%; background: #ffffff0a;
+      width: min(330px, 100%); aspect-ratio: 1.18; position: relative; display: grid; place-items: center;
+      border-radius: 26px; background: #ffffff08;
+      animation: float-gently 5s ease-in-out infinite;
     }
-    .food-orbit::before, .food-orbit::after { content: ""; position: absolute; border: 1px solid #ffffff18; border-radius: 50%; inset: 18px; }
-    .food-orbit::after { inset: -15px; border-style: dashed; transform: rotate(-15deg); }
+    .food-orbit::before, .food-orbit::after { content: ""; position: absolute; border: 1px solid #ffffff27; border-radius: 26px; inset: 0; pointer-events: none; }
+    .food-orbit::before { inset: -10px; transform: rotate(-4deg); }
+    .food-orbit::after { inset: 10px; border-style: dashed; transform: rotate(3deg); }
     .hero-food {
-      width: 178px; height: 178px; border-radius: 50%; display: grid; place-items: center;
+      position: relative; width: 100%; height: 100%; border-radius: 26px; display: grid; place-items: center;
       overflow: hidden; background: radial-gradient(circle at 34% 27%, #ffcf79, #df7837 54%, #9d321e 100%);
       box-shadow: 0 20px 50px #110c0a70, inset 0 2px 6px #fff8;
-      transform: rotate(-10deg);
+      transform: rotate(-2deg);
     }
-    .hero-food img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-    .hero-food-fallback { font-size: 94px; }
+    .hero-food img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; border-radius: inherit; }
+    .hero-food-fallback { font-size: 72px; }
     .floating-tag {
       position: absolute; background: #fffaf3; color: var(--ink); padding: 9px 13px; border-radius: 13px;
       font-size: 11px; font-weight: 900; box-shadow: var(--shadow);
@@ -122,7 +127,8 @@
     .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
     .menu-card {
       overflow: hidden; border: 1px solid var(--line); background: var(--card); border-radius: 20px;
-      transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column;
+      transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column;
+      animation: fade-up .48s both; animation-delay: var(--card-delay, 0ms);
     }
     .menu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #30251910; }
     .food-visual {
@@ -146,10 +152,12 @@
     .price { color: var(--red); font-weight: 900; font-size: 16px; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
     .price small { color: #8d8278; font-size: 10px; direction: rtl; }
     .add-btn, .primary-btn {
+      position: relative; overflow: hidden;
       border: 0; background: var(--red); color: #fff; border-radius: 11px; padding: 9px 12px;
       font-size: 11px; font-weight: 900; transition: .2s; box-shadow: 0 5px 12px #bd3b2626;
     }
     .add-btn:hover, .primary-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .add-btn:active, .primary-btn:active { transform: scale(.97); }
     .add-btn svg { width: 14px; height: 14px; vertical-align: -3px; margin-left: 3px; }
     .empty-state { grid-column: 1/-1; padding: 45px 20px; text-align: center; color: var(--muted); border: 1px dashed #d9cfc2; border-radius: 18px; }
     .empty-state b { display: block; color: var(--ink); margin-bottom: 5px; }
@@ -253,11 +261,15 @@
     .cashier-empty span { display: block; font-size: 40px; margin-bottom: 8px; }
     .toast { position: fixed; z-index: 30; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 16px; background: #28221e; color: white; border-radius: 12px; font-size: 12px; font-weight: 800; box-shadow: var(--shadow); transition: .25s; white-space: nowrap; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float-gently { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes dot-pulse { 0%, 100% { box-shadow: 0 0 0 4px #ffb26730; } 50% { box-shadow: 0 0 0 8px #ffb26712; } }
+    @keyframes hero-glow { from { transform: scale(.94); opacity: .66; } to { transform: scale(1.08); opacity: .9; } }
+    @keyframes cart-pop { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; min-height: auto; padding: 30px 25px 22px; }
       .hero-art { min-height: 185px; margin-top: 7px; }
-      .food-orbit { width: 195px; }
-      .hero-food { width: 134px; height: 134px; font-size: 72px; }
+      .food-orbit { width: min(280px, 100%); }
       .floating-tag.one { right: -20px; top: 28px; }
       .floating-tag.two { left: -24px; bottom: 22px; }
       .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -296,7 +308,9 @@
       .cashier-intro { align-items: flex-start; flex-direction: column; margin-top: 28px; }
       .cashier-intro h1 { font-size: 26px; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
   </style>
 </head>
 <body>
@@ -404,7 +418,7 @@
         </button>
       </div>
       <div class="modal-body">
-        <p class="option-heading">تحب نزودلك حاجة؟ <span style="color:var(--muted);font-weight:500">(براحتك)</span></p>
+        <p class="option-heading" id="addonsHeading">تحب نزودلك حاجة؟ <span style="color:var(--muted);font-weight:500">(براحتك)</span></p>
         <div class="option-list" id="optionList"></div>
         <div class="field"><label for="itemNotes">تحب تقولنا حاجة؟</label><textarea id="itemNotes" maxlength="180" placeholder="مثال: البطاطس بره الكريب، زوّد تومية"></textarea></div>
         <div class="modal-actions"><span class="modal-price" id="modalPrice"></span><button class="primary-btn" id="addConfiguredItem" type="button">حطه في السلة</button></div>
@@ -460,6 +474,7 @@
       { id:"jalapeno", name:"هالبينو", category:"extras", group:"الإضافات والصوصات", description:"هالبينو حراق للّي بيحبها سخنة.", price:12, emoji:"🌶️", image:FOOD_IMAGES.pepper, stamp:"حار", bg:"linear-gradient(135deg,#b8c982,#66884a)" },
       { id:"fries-side", name:"بطاطس", category:"extras", group:"الإضافات والصوصات", description:"بطاطس دهبي ومقرمشة، على طول من القلاية.", price:35, emoji:"🍟", image:FOOD_IMAGES.fries, stamp:"إضافة", bg:"linear-gradient(135deg,#f6d47f,#d4893d)" },
       { id:"pickles", name:"مخلل", category:"extras", group:"الإضافات والصوصات", description:"مخلل خيار ولفت بيتي يفتح النفس.", price:8, emoji:"🥒", image:FOOD_IMAGES.pickles, stamp:"إضافة", bg:"linear-gradient(135deg,#c1d69a,#718d50)" },
+      { id:"tahina", name:"طحينة", category:"extras", group:"الإضافات والصوصات", description:"طحينة كريمي تليق على الكبدة والسجق.", price:10, emoji:"🥣", image:FOOD_IMAGES.sauce, stamp:"صوص بيتي", bg:"linear-gradient(135deg,#eee0c2,#bba277)" },
       { id:"cola", name:"بيبسي / كولا", category:"drinks", group:"المشروبات", description:"مشروب غازي ساقع.. اكتب بيبسي ولا كولا في الملاحظات.", price:20, emoji:"🥤", image:FOOD_IMAGES.soda, stamp:"ساقع", bg:"linear-gradient(135deg,#daa18a,#85372e)" },
       { id:"seven", name:"سفن", category:"drinks", group:"المشروبات", description:"سفن ساقع ومنعش.", price:20, emoji:"🥤", image:FOOD_IMAGES.soda, stamp:"ساقع", bg:"linear-gradient(135deg,#d9e3a0,#7d9a53)" },
       { id:"water", name:"مية", category:"drinks", group:"المشروبات", description:"زجاجة مية معدنية ساقعة.", price:10, emoji:"💧", image:FOOD_IMAGES.water, stamp:"ساقعة", bg:"linear-gradient(135deg,#c5e0e5,#6ea9b7)" }
@@ -468,9 +483,28 @@
       { id:"mozzarella", label:"جبنة موزاريلا زيادة", price:20 },
       { id:"garlic", label:"تومية", price:10 },
       { id:"cheddar", label:"صوص شيدر", price:15 },
+      { id:"jalapeno", label:"هالبينو", price:12 },
+      { id:"tahina", label:"طحينة", price:10 },
       { id:"spicy", label:"حار / سبايسي", price:0 },
       { id:"no-pickle", label:"بدون مخلل", price:0 }
     ];
+    const ITEM_ADDONS = {
+      "crepe-paneh":["mozzarella","cheddar","spicy","jalapeno"],
+      "crepe-shawarma":["mozzarella","garlic","cheddar","spicy","jalapeno","no-pickle"],
+      "crepe-zinger":["mozzarella","cheddar","spicy","jalapeno"],
+      "crepe-sogok":["mozzarella","cheddar","spicy","jalapeno"],
+      "crepe-cheese":["mozzarella","cheddar","jalapeno"],
+      "crepe-crunchy":["mozzarella","cheddar","spicy","jalapeno"],
+      "shawarma-chicken":["garlic","mozzarella","spicy","jalapeno","no-pickle"],
+      "shawarma-meat":["tahina","spicy","jalapeno"],
+      "shawarma-arabi":["garlic","cheddar","spicy","jalapeno","no-pickle"],
+      "shawarma-pie":["mozzarella","cheddar","garlic","spicy","jalapeno"],
+      "syrian-fries":["cheddar","garlic","spicy","jalapeno"],
+      "kebda-sandwich":["tahina","spicy","jalapeno"],
+      "sogok-sandwich":["tahina","spicy","jalapeno"],
+      "kebda-plate":["tahina","spicy","jalapeno","no-pickle"],
+      "hawawshi":["mozzarella","cheddar","spicy","jalapeno"]
+    };
     const CATEGORY_LABELS = { all:"الكل", crepes:"الكريبات", shawarma:"الشاورما والسوري", kebda:"الكبدة والسجق", extras:"الإضافات والصوصات", drinks:"المشروبات" };
     const STORAGE_KEY = "sham-demo-v1";
     const $ = (selector, root=document) => root.querySelector(selector);
@@ -575,8 +609,8 @@
         .filter(({ score, matchedTokens }) => !queryTokens.length || (hasFullMatch ? matchedTokens === queryTokens.length : score > 0))
         .sort((left, right) => right.score - left.score || left.index - right.index)
         .map(({ item }) => item);
-      $("#menuGrid").innerHTML = filtered.length ? filtered.map(item => `
-        <article class="menu-card">
+      $("#menuGrid").innerHTML = filtered.length ? filtered.map((item, index) => `
+        <article class="menu-card" style="--card-delay:${Math.min(index, 8) * 45}ms">
           <div class="food-visual" style="--food-bg:${item.bg}">
             <img class="food-photo" src="${item.image}" alt="${safeText(item.name)}" loading="lazy" decoding="async">
             <span class="food-stamp">${safeText(item.stamp)}</span>
@@ -609,10 +643,28 @@
       $("#modalItemName").textContent = selectedItem.name;
       $("#modalItemDesc").textContent = selectedItem.description;
       $("#itemNotes").value = "";
-      $("#optionList").innerHTML = EXTRAS.map(extra => `
+      const availableAddons = (ITEM_ADDONS[id] || [])
+        .map(addonId => EXTRAS.find(extra => extra.id === addonId))
+        .filter(Boolean);
+      $("#addonsHeading").hidden = availableAddons.length === 0;
+      $("#optionList").hidden = availableAddons.length === 0;
+      $("#optionList").innerHTML = availableAddons.map(extra => `
         <label class="option"><input type="checkbox" value="${extra.id}" data-price="${extra.price}">
           <span>${safeText(extra.label)}</span>${extra.price ? `<small>+${new Intl.NumberFormat("ar-EG").format(extra.price)} ج.م</small>` : ""}
         </label>`).join("");
+      const noteHints = {
+        cola:"اكتب تحب بيبسي ولا كولا",
+        seven:"أي ملاحظة على المشروب",
+        water:"أي ملاحظة على الطلب",
+        garlic:"أي ملاحظة على الصوص",
+        cheddar:"أي ملاحظة على الصوص",
+        mozzarella:"أي ملاحظة على الإضافة",
+        jalapeno:"أي ملاحظة على الإضافة",
+        "fries-side":"أي ملاحظة على البطاطس",
+        pickles:"أي ملاحظة على المخلل",
+        tahina:"أي ملاحظة على الصوص"
+      };
+      $("#itemNotes").placeholder = noteHints[id] || "مثال: الصوص على جنب أو من غير بصل";
       $("#optionList").onchange = updateModalPrice;
       updateModalPrice();
       $("#itemModal").classList.add("open");
@@ -647,7 +699,11 @@
     function cartSubtotal() { return appState.cart.reduce((sum, line) => sum + (line.price + extrasPrice(line)) * line.quantity, 0); }
     function itemCount() { return appState.cart.reduce((sum, line) => sum + line.quantity, 0); }
     function renderCart() {
-      $("#cartCount").textContent = new Intl.NumberFormat("ar-EG").format(itemCount());
+      const countBadge = $("#cartCount");
+      countBadge.textContent = new Intl.NumberFormat("ar-EG").format(itemCount());
+      countBadge.classList.remove("bump");
+      void countBadge.offsetWidth;
+      countBadge.classList.add("bump");
       $("#submitOrder").disabled = !appState.cart.length;
       if (!appState.cart.length) {
         $("#cartItems").innerHTML = `<div class="cart-empty"><div class="empty-icon">🛍️</div><b>لسه مجربتش حاجة!</b><span>اختار أكلك المفضل من المنيو.</span></div>`;
