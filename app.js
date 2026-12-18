@@ -254,6 +254,7 @@
     }
     function closeItemModal() {
       $("#itemModal")?.classList.remove("open");
+      document.body.style.overflow = "";
       if (!$("#cartPanel")?.classList.contains("open") && !$("#confirmationModal")?.classList.contains("open")) document.body.style.overflow = "";
     }
     function makeLineKey(itemId, extras, notes) {
@@ -270,18 +271,24 @@
       const existing = appState.cart.find(line => line.key === key);
       if (existing) existing.quantity += 1;
       else appState.cart.push({ key, itemId:selectedItem.id, name:selectedItem.name, price:selectedItem.price, category:selectedItem.group, extras, notes, quantity:1 });
-      saveState(); renderCart(); closeItemModal(); showToast("اتضاف للسلة.. بالهنا والشفا!");
+      saveState();
+      closeItemModal();
+      renderCart();
+      showToast("اتضاف للسلة.. بالهنا والشفا!");
     }
     function extrasPrice(line) { return line.extras.reduce((sum, extra) => sum + extra.price, 0); }
     function cartSubtotal() { return appState.cart.reduce((sum, line) => sum + (line.price + extrasPrice(line)) * line.quantity, 0); }
     function itemCount() { return appState.cart.reduce((sum, line) => sum + line.quantity, 0); }
     function renderCart() {
       const countBadge = $("#cartCount");
-      countBadge.textContent = new Intl.NumberFormat("ar-EG").format(itemCount());
-      countBadge.classList.remove("bump");
-      void countBadge.offsetWidth;
-      countBadge.classList.add("bump");
-      $("#submitOrder").disabled = !appState.cart.length;
+      if (countBadge) {
+        countBadge.textContent = new Intl.NumberFormat("ar-EG").format(itemCount());
+        countBadge.classList.remove("bump");
+        void countBadge.offsetWidth;
+        countBadge.classList.add("bump");
+      }
+      if ($("#submitOrder")) $("#submitOrder").disabled = !appState.cart.length;
+      if (!$("#cartItems")) return;
       if (!appState.cart.length) {
         $("#cartItems").innerHTML = `<div class="cart-empty"><div class="empty-icon">🛍️</div><b>لسه مجربتش حاجة!</b><span>اختار أكلك المفضل من المنيو.</span></div>`;
         $("#cartTotals").innerHTML = "";
