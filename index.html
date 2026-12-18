@@ -107,6 +107,27 @@
     }
     .floating-tag.one { right: -9px; top: 43px; transform: rotate(5deg); }
     .floating-tag.two { left: -23px; bottom: 32px; transform: rotate(-5deg); }
+    .tracking-section { margin: 24px 0 34px; scroll-margin-top: 18px; }
+    .tracking-section[hidden], .tracking-toggle[hidden] { display: none; }
+    body.cashier-mode .tracking-toggle { display: none; }
+    .tracking-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 13px; }
+    .tracking-heading h2 { margin: 0; font-size: 20px; font-weight: 900; }
+    .tracking-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .tracking-list { display: grid; gap: 12px; }
+    .tracking-card { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--card); box-shadow: 0 8px 24px #3025190a; }
+    .tracking-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .tracking-card-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+    .tracking-card-head time { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .tracking-total { color: var(--red); font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .tracking-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 5px 9px; border-radius: 20px; background: #f7e9dd; color: #854326; font-size: 11px; font-weight: 900; }
+    .tracking-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .tracking-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 17px; }
+    .tracking-progress span { height: 6px; border-radius: 99px; background: #e9e3da; }
+    .tracking-progress span.complete { background: var(--orange); }
+    .tracking-progress span.current { background: var(--red); box-shadow: 0 0 0 3px #bd3b2620; }
+    .tracking-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 5px; color: #989084; font-size: 9px; text-align: center; }
+    .tracking-labels .current { justify-self: center; padding: 2px 7px; border-radius: 20px; background: var(--red); color: #fff; font-weight: 900; }
+    .tracking-message { margin: 11px 0 0; color: #625a51; font-size: 12px; line-height: 1.8; }
     .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 40px 0 18px; }
     .section-heading h2 { font-size: 23px; margin: 0; font-weight: 900; }
     .section-heading p { color: var(--muted); margin: 4px 0 0; font-size: 13px; }
@@ -255,10 +276,16 @@
     .order-card-body { padding: 16px 17px; }
     .order-items { margin: 0 0 13px; padding: 0 18px 0 0; font-size: 12px; line-height: 2; }
     .order-items li { padding-right: 1px; }
+    .order-note { color: #514239; font-weight: 900; }
     .order-meta { border-top: 1px solid var(--line); padding-top: 11px; color: #6f685f; font-size: 11px; line-height: 1.9; }
     .order-meta b { color: var(--ink); }
     .order-total { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #d9cfc2; font-weight: 900; font-size: 13px; }
     .order-total b { color: var(--red); }
+    .order-status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .order-status-copy { display: grid; gap: 3px; }
+    .order-status-copy small { color: var(--muted); font-size: 10px; }
+    .order-status-copy strong { color: var(--red); font-size: 12px; }
+    .order-status-btn { width: auto; padding: 10px 14px; white-space: nowrap; }
     .cashier-empty { grid-column: 1/-1; border: 1px dashed #d9cfc2; border-radius: 18px; color: var(--muted); text-align: center; padding: 55px 20px; background: #fffdfa6b; }
     .cashier-empty span { display: block; font-size: 40px; margin-bottom: 8px; }
     .toast { position: fixed; z-index: 30; bottom: 22px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 16px; background: #28221e; color: white; border-radius: 12px; font-size: 12px; font-weight: 800; box-shadow: var(--shadow); transition: .25s; white-space: nowrap; }
@@ -291,7 +318,11 @@
       .brand-sub { font-size: 10px; }
       .cashier-toggle { width: 39px; height: 39px; padding: 0; }
       .cashier-toggle span { display: none; }
-      .cart-button { padding: 9px 10px; gap: 6px; font-size: 11px; }
+      .tracking-toggle { height: 39px; padding: 0 8px !important; gap: 5px; font-size: 10px; }
+      .tracking-toggle .tracking-label { display: inline; }
+      .cart-button { width: 39px; height: 39px; padding: 0; justify-content: center; font-size: 0; }
+      .cart-button > span:not(#cartCount) { display: none; }
+      .cart-count { position: absolute; top: -6px; left: -6px; min-width: 18px; height: 18px; border: 2px solid var(--paper); font-size: 9px; }
       .hero { border-radius: 23px; }
       .hero h1 { font-size: 34px; }
       .hero-copy > p { font-size: 13px; }
@@ -309,6 +340,11 @@
       .footer { flex-direction: column; }
       .cashier-intro { align-items: flex-start; flex-direction: column; margin-top: 28px; }
       .cashier-intro h1 { font-size: 26px; }
+      .tracking-heading { align-items: flex-start; flex-direction: column; }
+      .tracking-card { padding: 13px; }
+      .tracking-labels { font-size: 8px; }
+      .order-status-row { align-items: stretch; flex-direction: column; }
+      .order-status-btn { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -328,6 +364,10 @@
       <button class="cashier-toggle" id="cashierToggle" type="button" aria-label="شاشة استلام الطلبات">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H4zM8 21h8M12 17v4M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>شاشة الكاشير</span>
+      </button>
+      <button class="cashier-toggle tracking-toggle" id="trackingToggle" type="button" aria-label="تابع طلباتك" hidden>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="tracking-label">طلباتي</span>
       </button>
       <button class="cart-button" id="openCart" type="button" aria-label="افتح السلة">
         <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1" fill="currentColor"/><circle cx="18" cy="20" r="1" fill="currentColor"/></svg>
@@ -356,6 +396,13 @@
           </div>
         </div>
       </div>
+
+      <section class="tracking-section" id="trackingSection" aria-labelledby="trackingTitle" hidden>
+        <div class="tracking-heading">
+          <div><h2 id="trackingTitle">تابع طلبك</h2><p>حالة الطلب بتتحدّث من شاشة الكاشير في نفس المتصفح.</p></div>
+        </div>
+        <div class="tracking-list" id="trackingList" aria-live="polite"></div>
+      </section>
 
       <div class="section-heading">
         <div><h2>اختار اللي نفسك فيه</h2><p>كل حاجة بنعملها طازة مخصوص عشانك</p></div>
@@ -510,6 +557,13 @@
     };
     const CATEGORY_LABELS = { all:"الكل", crepes:"الكريبات", shawarma:"الشاورما والسوري", kebda:"الكبدة والسجق", extras:"الإضافات والصوصات", drinks:"المشروبات" };
     const STORAGE_KEY = "sham-demo-v1";
+    const ORDER_STAGES = [
+      { id:"received", label:"وصل للمطعم", short:"استلام", message:"استلم المطعم طلبك، ومستني يبدأ تحضيره.", action:"ابدأ التحضير" },
+      { id:"preparing", label:"قيد التحضير", short:"تحضير", message:"طلبك بيتجهز دلوقتي جوه المطعم.", action:"أكد إن الطلب جاهز" },
+      { id:"ready", label:"جاهز للتوصيل", short:"جاهز", message:"طلبك خلص في المطعم ومستني يخرج للتوصيل.", action:"تسجيل خروجه للتوصيل" },
+      { id:"on_the_way", label:"في الطريق ليك", short:"في الطريق", message:"طلبك خرج من المطعم وبقى مع المندوب في الطريق ليك.", action:"تأكيد التسليم" },
+      { id:"delivered", label:"تم التسليم", short:"تم", message:"طلبك اتسلّم. بالهنا والشفا!", action:null }
+    ];
     const $ = (selector, root=document) => root.querySelector(selector);
     const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
     let activeCategory = "all";
@@ -538,6 +592,10 @@
       return `${new Intl.NumberFormat("ar-EG").format(value)} <small>ج.م</small>`;
     }
     function formatPlainPrice(value) { return `${new Intl.NumberFormat("ar-EG").format(value)} ج.م`; }
+    function orderStageIndex(order) {
+      const index = ORDER_STAGES.findIndex(stage => stage.id === order.status);
+      return index < 0 ? 0 : index;
+    }
     function safeText(value) {
       return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
     }
@@ -771,7 +829,7 @@
         address: String(form.get("address")).trim(),
         items: appState.cart.map(line => ({ ...line, extras: line.extras.map(extra => ({ ...extra })) })),
         subtotal, delivery: DELIVERY_FEE, total: subtotal + DELIVERY_FEE,
-        createdAt: new Date().toISOString(), status:"جديد"
+        createdAt: new Date().toISOString(), status:"received"
       };
       appState.orders.unshift(order);
       appState.cart = [];
@@ -783,12 +841,13 @@
       $("#confirmationContent").innerHTML = `
         <div class="confirm-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h2 id="confirmationTitle">طلبك وصل يا ${safeText(order.name)}!</h2>
-        <p>جهزنا طلبك للتجربة.. رقم الطلب بتاعك</p><div class="order-code">#${safeText(order.id)}</div>
+        <p>طلبك وصل للمطعم.. رقم الطلب بتاعك</p><div class="order-code">#${safeText(order.id)}</div>
         <div class="confirm-summary"><b>ملخص الطلب</b>${items}<div style="border-top:1px solid var(--line);margin-top:7px;padding-top:7px"><b>الإجمالي شامل التوصيل: ${formatPlainPrice(order.total)}</b></div></div>
-        <button class="primary-btn" id="confirmationDone" type="button">تمام، شكرًا!</button>`;
+        <button class="primary-btn" id="confirmationDone" type="button">تابع حالة طلبك</button>`;
       $("#confirmationModal").classList.add("open"); document.body.style.overflow = "hidden";
       $("#confirmationDone").addEventListener("click", () => {
         $("#confirmationModal").classList.remove("open"); document.body.style.overflow = "";
+        $("#trackingSection").scrollIntoView({ behavior:"smooth", block:"start" });
       });
     }
     function renderOrders() {
@@ -797,13 +856,60 @@
           <div class="order-card-head"><strong>#${safeText(order.id)}</strong><span>${new Date(order.createdAt).toLocaleString("ar-EG", { dateStyle:"medium", timeStyle:"short" })}</span></div>
           <div class="order-card-body">
             <ul class="order-items">${order.items.map(line => {
-              const info = [line.extras.map(extra => extra.label).join("، "), line.notes ? `ملاحظة: ${line.notes}` : ""].filter(Boolean).join(" — ");
-              return `<li><b>${new Intl.NumberFormat("ar-EG").format(line.quantity)} × ${safeText(line.name)}</b>${info ? `<br><span style="color:var(--muted)">${safeText(info)}</span>` : ""}</li>`;
+              const extras = line.extras.map(extra => extra.label).join("، ");
+              const notes = line.notes ? `<strong class="order-note">ملاحظة العميل: ${safeText(line.notes)}</strong>` : "";
+              const details = [extras ? `<span style="color:var(--muted)">إضافات: ${safeText(extras)}</span>` : "", notes].filter(Boolean).join("<br>");
+              return `<li><b>${new Intl.NumberFormat("ar-EG").format(line.quantity)} × ${safeText(line.name)}</b>${details ? `<br>${details}` : ""}</li>`;
             }).join("")}</ul>
             <div class="order-meta"><b>العميل:</b> ${safeText(order.name)} · ${safeText(order.phone)}<br><b>العنوان:</b> ${safeText(order.address)}<br><b>الدفع:</b> كاش عند الاستلام</div>
             <div class="order-total"><span>الإجمالي (شامل ${formatPlainPrice(order.delivery)} توصيل)</span><b>${formatPlainPrice(order.total)}</b></div>
+            ${(() => {
+              const stage = ORDER_STAGES[orderStageIndex(order)];
+              return `<div class="order-status-row">
+                <div class="order-status-copy"><small>حالة الطلب</small><strong>${stage.label}</strong></div>
+                <button class="primary-btn order-status-btn" type="button" data-advance-order="${safeText(order.id)}" ${stage.action ? "" : "disabled"}>${stage.action || "تم تسليم الطلب ✓"}</button>
+              </div>`;
+            })()}
           </div>
         </article>`).join("") : `<div class="cashier-empty"><span>🧾</span>لسه مفيش طلبات.. أول ما طلب يتأكد هيظهر هنا مرتب بكل تفاصيله.</div>`;
+      $$("[data-advance-order]", $("#ordersList")).forEach(button => button.addEventListener("click", () => advanceOrder(button.dataset.advanceOrder)));
+      renderTracking();
+    }
+    function renderTracking() {
+      const hasOrders = appState.orders.length > 0;
+      $("#trackingSection").hidden = !hasOrders;
+      $("#trackingToggle").hidden = !hasOrders;
+      if (!hasOrders) {
+        $("#trackingList").innerHTML = "";
+        return;
+      }
+      $("#trackingList").innerHTML = [...appState.orders].map(order => {
+        const stageIndex = orderStageIndex(order);
+        const stage = ORDER_STAGES[stageIndex];
+        const progress = ORDER_STAGES.map((step, index) => `<span class="${index < stageIndex ? "complete" : index === stageIndex ? "current" : ""}" aria-hidden="true"></span>`).join("");
+        const labels = ORDER_STAGES.map((step, index) => `<span class="${index === stageIndex ? "current" : ""}">${step.short}</span>`).join("");
+        return `<article class="tracking-card">
+          <div class="tracking-card-head">
+            <div><h3>طلب #${safeText(order.id)}</h3><time>${new Date(order.createdAt).toLocaleString("ar-EG", { dateStyle:"medium", timeStyle:"short" })}</time></div>
+            <strong class="tracking-total">${formatPlainPrice(order.total)}</strong>
+          </div>
+          <span class="tracking-status">${stage.label}</span>
+          <div class="tracking-progress" role="img" aria-label="تقدم الطلب: ${stage.label}">${progress}</div>
+          <div class="tracking-labels" aria-hidden="true">${labels}</div>
+          <p class="tracking-message">${stage.message}</p>
+        </article>`;
+      }).join("");
+    }
+    function advanceOrder(orderId) {
+      const order = appState.orders.find(item => item.id === orderId);
+      if (!order) return;
+      const nextStage = ORDER_STAGES[orderStageIndex(order) + 1];
+      if (!nextStage) return;
+      order.status = nextStage.id;
+      order.updatedAt = new Date().toISOString();
+      saveState();
+      renderOrders();
+      showToast(`تم تحديث حالة الطلب: ${nextStage.label}`);
     }
     function showToast(message) {
       $("#toast").textContent = message; $("#toast").classList.add("show");
@@ -832,6 +938,7 @@
       });
       $("#searchInput").addEventListener("input", renderMenu);
       $("#openCart").addEventListener("click", openCart);
+      $("#trackingToggle").addEventListener("click", () => $("#trackingSection").scrollIntoView({ behavior:"smooth", block:"start" }));
       $("#closeCart").addEventListener("click", closeCart);
       $("#cartOverlay").addEventListener("click", closeCart);
       $("#closeItemModal").addEventListener("click", closeItemModal);
@@ -840,6 +947,11 @@
       $("#checkoutForm").addEventListener("submit", submitOrder);
       $("#cashierToggle").addEventListener("click", toggleCashier);
       document.addEventListener("keydown", closeActiveModal);
+    });
+    window.addEventListener("storage", event => {
+      if (event.key !== STORAGE_KEY) return;
+      appState = loadState();
+      renderCart(); renderOrders();
     });
   </script>
 </body>
