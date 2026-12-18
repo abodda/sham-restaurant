@@ -73,11 +73,11 @@
     const CATEGORY_LABELS = { all:"الكل", crepes:"الكريبات", shawarma:"الشاورما والسوري", kebda:"الكبدة والسجق", extras:"الإضافات والصوصات", drinks:"المشروبات" };
     const STORAGE_KEY = "sham-demo-v1";
     const ORDER_STAGES = [
-      { id:"received", label:"وصل للمطعم", short:"استلام", message:"استلم المطعم طلبك، ومستني يبدأ تحضيره.", action:"ابدأ التحضير" },
-      { id:"preparing", label:"قيد التحضير", short:"تحضير", message:"طلبك بيتجهز دلوقتي جوه المطعم.", action:"أكد إن الطلب جاهز" },
-      { id:"ready", label:"جاهز للتوصيل", short:"جاهز", message:"طلبك خلص في المطعم ومستني يخرج للتوصيل.", action:"تسجيل خروجه للتوصيل" },
-      { id:"on_the_way", label:"في الطريق ليك", short:"في الطريق", message:"طلبك خرج من المطعم وبقى مع المندوب في الطريق ليك.", action:"تأكيد التسليم" },
-      { id:"delivered", label:"تم التسليم", short:"تم", message:"طلبك اتسلّم. بالهنا والشفا!", action:null }
+      { id:"received", label:"تم استلام الطلب", customerLabel:"يتم التحضير", short:"استلام", message:"استلم المطعم طلبك وبيجهز الطلب دلوقتي.", action:"أكد الاستلام" },
+      { id:"preparing", label:"طلبك بيجهز", customerLabel:"يتم التحضير", short:"تحضير", message:"طلبك بيتجهز دلوقتي جوه المطعم.", action:"جهز" },
+      { id:"ready", label:"طلبك جاهز", customerLabel:"يتم التوصيل", short:"توصيل", message:"طلبك جهّز وخرج قريب للتوصيل.", action:"في الطريق" },
+      { id:"on_the_way", label:"طلبك في الطريق", customerLabel:"يتم التوصيل", short:"في الطريق", message:"طلبك خرج من المطعم وبقى في الطريق ليك.", action:"تم التسليم" },
+      { id:"delivered", label:"تم التسليم", customerLabel:"تم التوصيل", short:"تم التوصيل", message:"طلبك اتسلّم. بالهنا والشفا!", action:null }
     ];
     const $ = (selector, root=document) => root.querySelector(selector);
     const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
@@ -429,15 +429,17 @@
       $("#trackingList").innerHTML = [...appState.orders].sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt)).map(order => {
         const stageIndex = orderStageIndex(order);
         const stage = ORDER_STAGES[stageIndex];
-        const progress = ORDER_STAGES.map((step, index) => `<span class="${index < stageIndex ? "complete" : index === stageIndex ? "current" : ""}" aria-hidden="true"></span>`).join("");
-        const labels = ORDER_STAGES.map((step, index) => `<span class="${index === stageIndex ? "current" : ""}">${step.short}</span>`).join("");
+        const customerStageIndex = stage.customerLabel === "يتم التحضير" ? 0 : stage.customerLabel === "يتم التوصيل" ? 1 : 2;
+        const customerStages = ["يتم التحضير", "يتم التوصيل", "تم التوصيل"];
+        const progress = customerStages.map((_, index) => `<span class="${index < customerStageIndex ? "complete" : index === customerStageIndex ? "current" : ""}" aria-hidden="true"></span>`).join("");
+        const labels = customerStages.map((label, index) => `<span class="${index === customerStageIndex ? "current" : ""}">${label}</span>`).join("");
         return `<article class="tracking-card">
           <div class="tracking-card-head">
             <div><h3>طلب #${safeText(order.id)}</h3><time>${new Date(order.createdAt).toLocaleString("ar-EG", { dateStyle:"medium", timeStyle:"short" })}</time></div>
             <strong class="tracking-total">${formatPlainPrice(order.total)}</strong>
           </div>
-          <span class="tracking-status">${stage.label}</span>
-          <div class="tracking-progress" role="img" aria-label="تقدم الطلب: ${stage.label}">${progress}</div>
+          <span class="tracking-status">${stage.customerLabel}</span>
+          <div class="tracking-progress" role="img" aria-label="تقدم الطلب: ${stage.customerLabel}">${progress}</div>
           <div class="tracking-labels" aria-hidden="true">${labels}</div>
           <p class="tracking-message">${stage.message}</p>
         </article>`;
